@@ -423,6 +423,8 @@ const MUSTER_EN = [
 // Eigennamen und Ortsnamen bleiben bewusst deutsch. Nur damit die Prüfung
 // sie nicht jedes Mal als fehlende Übersetzung meldet.
 const BLEIBT_DEUTSCH = new Set([
+  "DE",
+  "EN",
   "AquaKids Rhein-Neckar",
   "© 2026 AquaKids Rhein-Neckar",
   "Seepferdchen",
