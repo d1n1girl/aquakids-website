@@ -484,7 +484,14 @@ function spracheSetzen(sprache) {
     const schluessel = deutsch.replace(/\s+/g, " ").trim();
     const englisch = englischFuer(schluessel);
     // Ohne Übersetzung bleibt der deutsche Text stehen.
-    if (englisch) knoten.nodeValue = deutsch.replace(schluessel, englisch);
+    // Einrückung und Zeilenumbrüche drumherum bleiben erhalten; der Text
+    // selbst wird komplett ersetzt. Ein deutscher Text aus mehreren Zeilen
+    // käme sonst nie an, weil er zusammengeschoben nicht mehr vorkommt.
+    if (englisch) {
+      const vorne = deutsch.match(/^\s*/)[0];
+      const hinten = deutsch.match(/\s*$/)[0];
+      knoten.nodeValue = vorne + englisch + hinten;
+    }
   });
 
   UEBERSETZTE_ATTRIBUTE.forEach((attribut) => {
@@ -544,15 +551,33 @@ function setupSprache() {
   spracheSetzen(gewaehlt === "en" ? "en" : "de");
 }
 
-// In der Konsole aufrufbar: listet alles, was noch keine Übersetzung hat.
+// In der Konsole aufrufbar: listet alles, was auf Englisch noch deutsch
+// dasteht. Geprüft wird der tatsächliche Zustand der Seite, nicht nur ob
+// im Wörterbuch etwas steht: Eine Übersetzung, die nicht ankommt, ist
+// genauso eine Lücke wie eine fehlende.
 function pruefeUebersetzungen() {
+  if (document.documentElement.lang !== "en") spracheSetzen("en");
+
   const fehlend = new Set();
   const fehlt = (t) =>
     istUebersetzbar(t) && !BLEIBT_DEUTSCH.has(t) && !englischFuer(t);
 
   textKnoten(document.body).forEach((k) => {
-    const t = (deutscheTexte.get(k) || k.nodeValue).replace(/\s+/g, " ").trim();
-    if (fehlt(t)) fehlend.add(t);
+    const deutsch = (deutscheTexte.get(k) || k.nodeValue)
+      .replace(/\s+/g, " ")
+      .trim();
+    const jetzt = k.nodeValue.replace(/\s+/g, " ").trim();
+    const englisch = englischFuer(deutsch);
+    // Noch deutsch im Dokument, obwohl es anders lauten müsste? Wörter, die
+    // in beiden Sprachen gleich sind (FAQ, Feedback), zählen nicht als Lücke.
+    if (
+      istUebersetzbar(deutsch) &&
+      !BLEIBT_DEUTSCH.has(deutsch) &&
+      jetzt === deutsch &&
+      englisch !== deutsch
+    ) {
+      fehlend.add(deutsch);
+    }
   });
   UEBERSETZTE_ATTRIBUTE.forEach((a) => {
     document.querySelectorAll("[" + a + "]").forEach((el) => {

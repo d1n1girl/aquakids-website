@@ -1877,8 +1877,12 @@ footer.site-footer a {
   border: none;
   background: transparent;
   border-radius: 999px;
-  padding: 4px 8px;
-  font-size: 1rem;
+  padding: 5px 10px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--color-primary-dark);
   line-height: 1;
   cursor: pointer;
   opacity: 0.45;

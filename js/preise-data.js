@@ -42,8 +42,11 @@ const AKTIONEN = {
   // damit die Prämie nicht schon bei der Kennenlernstunde anfällt.
   // ACHTUNG: Diese drei Beträge stehen auch in AGB Ziffer 6. Wer sie hier
   // ändert, muss die AGB mit ändern, sonst widersprechen sich beide Texte.
+  // Abgeschaltet am 2026-12-05: Es melden sich ohnehin genug Familien.
+  // Zum Wiedereinschalten aktiv auf true setzen, dann erscheint die Karte
+  // wieder. AGB Ziffer 7 beschreibt die Prämie weiterhin.
   empfehlung: {
-    aktiv: true,
+    aktiv: false,
     rabattWerbend: 30, // Euro für die erste Empfehlung
     rabattWerbendWeitere: 15, // Euro für jede weitere Empfehlung
     rabattGeworben: 20, // Euro für die neu geworbene Familie, immer gleich
