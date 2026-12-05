@@ -1969,6 +1969,19 @@ footer.site-footer a {
   white-space: nowrap;
 }
 
+/* Grundhaltung vor der Zeitleiste: das Kind muss selbst wollen. */
+.lauf-wunsch {
+  max-width: 600px;
+  margin: 0 auto 26px;
+  padding: 12px 20px;
+  border-left: 3px solid var(--color-coral);
+  background: var(--color-white);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
 /* ---------- Ablauf: Zeitleiste Stunde 0 bis 10 ---------- */
 
 .lauf {

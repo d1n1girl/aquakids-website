@@ -367,7 +367,84 @@ const TEXTE_EN = {
   // Seitentitel
   "Schwimmunterricht Heidelberg & Mannheim | AquaKids Rhein-Neckar":
     "Swimming lessons in Heidelberg and Mannheim | AquaKids Rhein-Neckar",
+
+  // Nachgetragen
+  "FAQ": "FAQ",
+  "📍 Mannheim & Heidelberg": "📍 Mannheim and Heidelberg",
+  "Strg + Mausrad zum Zoomen": "Ctrl and scroll wheel to zoom",
+  "Anklicken zum Tauschen": "Click to swap",
+  "Ab 6 Jahren. Für jüngere Kinder empfehle ich dir Illona von „Babys in Bewegung\", sie gibt Schwimmunterricht für Kinder unter 6 Jahren. Sprich mich an, ich stelle gerne den Kontakt her. Erwachsene unterrichte ich auf Anfrage.":
+    "From age 6. For younger children I recommend Illona of „Babys in Bewegung\", who teaches swimming to children under 6. Just ask me and I will gladly put you in touch. I teach adults on request.",
+  "Das hängt vom Kind ab. Nach der Kennenlernstunde gebe ich dir eine Einschätzung, die Zehnerkarte ist meist der beste Einstieg. Bei Kindern mit geistiger oder körperlicher Behinderung kann diese Einschätzung entfallen, hier zählt der individuelle Fortschritt, auch mit Zehnerkarte.":
+    "That depends on the child. After the first lesson I give you an estimate; the ten lesson card is usually the best start. For children with a mental or physical disability this estimate may be left out, as individual progress is what counts, with a ten lesson card too.",
+  "Das Kind selbst sollte schwimmen lernen wollen. Nur dann haben beide Spaß dabei.":
+    "The child should want to learn to swim. Only then is it fun for both of us.",
 };
+
+// Texte mit Zahlen darin. Die Preise ändern sich, deshalb lässt sich der
+// ganze Satz nicht als fester Schlüssel hinterlegen. Hier steht das Muster,
+// $1 und $2 übernehmen die Beträge unverändert. Reihenfolge zählt: das
+// genauere Muster muss vor dem allgemeineren stehen.
+const MUSTER_EN = [
+  [/^Du sparst (.+?) pro Kind$/, "You save $1 per child"],
+  [/^Du sparst (.+)$/, "You save $1"],
+  [
+    /^Abrechnung: (.+?) je Stunde für beide Kinder\.$/,
+    "Billed as $1 per lesson for both children.",
+  ],
+  [/^Abrechnung: (.+?) für beide Kinder\.$/, "Billed as $1 for both children."],
+  [/^([\d.,]+\s*€) pro Kind$/, "$1 per child"],
+  [
+    /^Duo-Unterricht für zwei Kinder, (.+?) pro Kind je (\d+) Minuten Schwimmzeit$/,
+    "Duo lessons for two children, $1 per child for $2 minutes in the water",
+  ],
+  [
+    /^Empfiehlst du mich weiter und die neue Familie bucht eine Zehnerkarte, bekommst du (.+?) Rabatt auf deine nächste Buchung und die empfohlene Familie (.+?) auf ihre Zehnerkarte\. Ab der zweiten Empfehlung sind es (.+?) für dich\. Sie muss bei der Anfrage nur deinen Namen nennen\.$/,
+    "Recommend me and, once the new family books a ten lesson card, you get $1 off your next booking and the family you recommended gets $2 off theirs. From the second recommendation onwards it is $3 for you. They only need to give your name when they enquire.",
+  ],
+  [
+    /^Gutschein über einen frei wählbaren Betrag ab (.+?), anrechenbar auf jedes Angebot\. Schön von Großeltern, zum Geburtstag oder zur Einschulung\.$/,
+    "Voucher for an amount of your choice from $1, usable for any offer. Lovely from grandparents, for a birthday or for starting school.",
+  ],
+  [/^Kennenlernstunde \((\d+) Min\., (.+?)\)$/, "First lesson ($1 min, $2)"],
+  [
+    /^Kennenlernstunde \((\d+) Min\., (.+?) pro Kind\)$/,
+    "First lesson ($1 min, $2 per child)",
+  ],
+  [/^Privatunterricht \((\d+) Min\., (.+?)\)$/, "Private lesson ($1 min, $2)"],
+  [
+    /^Duo-Unterricht \((\d+) Min\., (.+?) pro Kind\)$/,
+    "Duo lesson ($1 min, $2 per child)",
+  ],
+  [/^Zehnerkarte Privat \((.+?)\)$/, "Ten lesson card, private ($1)"],
+  [/^Zehnerkarte Duo \((.+?) pro Kind\)$/, "Ten lesson card, duo ($1 per child)"],
+];
+
+// Eigennamen und Ortsnamen bleiben bewusst deutsch. Nur damit die Prüfung
+// sie nicht jedes Mal als fehlende Übersetzung meldet.
+const BLEIBT_DEUTSCH = new Set([
+  "AquaKids Rhein-Neckar",
+  "© 2026 AquaKids Rhein-Neckar",
+  "Seepferdchen",
+  "Neckarau",
+  "Mannheim",
+  "Eppelheim",
+  "Heddesheim",
+  "Weinheim",
+  "Rohrbach",
+  "Heidelberg",
+  "Seckenheim",
+]);
+
+// Übersetzung für einen Text suchen: erst das Wörterbuch, dann die Muster.
+function englischFuer(text) {
+  if (TEXTE_EN[text]) return TEXTE_EN[text];
+  for (let i = 0; i < MUSTER_EN.length; i++) {
+    const [muster, ersatz] = MUSTER_EN[i];
+    if (muster.test(text)) return text.replace(muster, ersatz);
+  }
+  return null;
+}
 
 // ---------------------------------------------------------------------
 // Umschaltung. Der deutsche Originaltext wird beim ersten Wechsel
@@ -405,7 +482,7 @@ function spracheSetzen(sprache) {
       return;
     }
     const schluessel = deutsch.replace(/\s+/g, " ").trim();
-    const englisch = TEXTE_EN[schluessel];
+    const englisch = englischFuer(schluessel);
     // Ohne Übersetzung bleibt der deutsche Text stehen.
     if (englisch) knoten.nodeValue = deutsch.replace(schluessel, englisch);
   });
@@ -420,7 +497,7 @@ function spracheSetzen(sprache) {
         el.setAttribute(attribut, deutsch);
         return;
       }
-      const englisch = TEXTE_EN[deutsch.replace(/\s+/g, " ").trim()];
+      const englisch = englischFuer(deutsch.replace(/\s+/g, " ").trim());
       if (englisch) el.setAttribute(attribut, englisch);
     });
   });
@@ -470,9 +547,12 @@ function setupSprache() {
 // In der Konsole aufrufbar: listet alles, was noch keine Übersetzung hat.
 function pruefeUebersetzungen() {
   const fehlend = new Set();
+  const fehlt = (t) =>
+    istUebersetzbar(t) && !BLEIBT_DEUTSCH.has(t) && !englischFuer(t);
+
   textKnoten(document.body).forEach((k) => {
     const t = (deutscheTexte.get(k) || k.nodeValue).replace(/\s+/g, " ").trim();
-    if (istUebersetzbar(t) && !TEXTE_EN[t]) fehlend.add(t);
+    if (fehlt(t)) fehlend.add(t);
   });
   UEBERSETZTE_ATTRIBUTE.forEach((a) => {
     document.querySelectorAll("[" + a + "]").forEach((el) => {
@@ -480,7 +560,7 @@ function pruefeUebersetzungen() {
       const t = ((merker && merker[a]) || el.getAttribute(a) || "")
         .replace(/\s+/g, " ")
         .trim();
-      if (istUebersetzbar(t) && !TEXTE_EN[t]) fehlend.add(t);
+      if (fehlt(t)) fehlend.add(t);
     });
   });
   const liste = [...fehlend];
