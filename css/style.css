@@ -1863,6 +1863,62 @@ footer.site-footer a {
   margin: 20px 0 34px;
 }
 
+/* ---------- Qualifikationen: Ladebalken und Sprachen ---------- */
+
+.fortschritt {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.fortschritt-titel {
+  font-weight: 700;
+}
+
+.fortschritt-balken {
+  height: 9px;
+  border-radius: 999px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.fortschritt-fuellung {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.fortschritt-text {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+}
+
+.qualification-flaggen {
+  font-size: 1.5rem;
+  line-height: 1;
+  width: 40px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* ---------- Kurskarten: Hinweiszeile ---------- */
+
+.kurs-hinweis {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-border);
+  font-size: 0.86rem;
+  color: var(--color-text-light);
+}
+
+.kurs-hinweis a {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 /* ---------- Ablauf: Zeitleiste Stunde 0 bis 10 ---------- */
 
 .lauf {

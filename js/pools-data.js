@@ -14,5 +14,5 @@ const KURSORTE = [
   { tag: "Donnerstag", ort: "Heddesheim" },
   { tag: "Freitag", ort: "Weinheim" },
   { tag: "Samstag", ort: "Rohrbach", zusatz: "Heidelberg" },
-  { tag: "Intensivkurse", ort: "Seckenheim", zusatz: "Privatpool, ohne Badeintritt" },
+  { tag: "Intensivkurse", ort: "Seckenheim", zusatz: "Mannheim, Privatpool, ohne Badeintritt" },
 ];

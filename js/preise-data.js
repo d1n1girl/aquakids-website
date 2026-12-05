@@ -63,26 +63,31 @@ const AKTIONEN = {
 // dauerMinuten:    Länge einer Einheit
 // preisProKind:    Euro je Kind und Einheit
 // termineProWoche: zur Auswahl stehende Rhythmen
+// ort, zusatz:     Unterrichtsort, gilt für alle Ferienzeiten
 // ferienkarte:     true, wenn der Kurs als Ferienkarte gebucht wird
 // zusehen:         true, wenn Eltern zuschauen können
+// start:           wann der Kurs erstmals läuft
+// vorverkauf:      ab wann es Karten gibt
+// ausserhalbFerien: was außerhalb der Ferien gilt
 const FERIEN_INTENSIV = {
   format: "Duo-Unterricht für zwei Kinder",
   dauerMinuten: 30,
   preisProKind: 30,
   termineProWoche: [2, 3],
+  ort: "Seckenheim, Mannheim",
+  zusatz: "Privatpool, ohne Badeintritt",
   ferienkarte: true,
   zusehen: true,
+  start: "Start im April 2027 in den Osterferien",
+  vorverkauf: "Tickets im Vorverkauf ab Mitte Dezember",
+  ausserhalbFerien: "Die Intensivbetreuung gilt nur für die Dauer der Ferien. Außerhalb der Ferien findet der Unterricht einmal pro Woche statt.",
 };
 
 // Die Ferienzeiten selbst. Die Reihenfolge hier ist die Reihenfolge auf der
 // Seite und im Reservierungsformular. Eine Ferienzeit streichen heißt: Eintrag
 // löschen, dann verschwindet sie überall. Eine neue dazu: Eintrag ergänzen.
-//
-// name:   Titel, erscheint auf der Karte und als Auswahl im Formular
-// ort:    optional; fehlt er, steht kein Ort dabei
-// zusatz: optional, Klammerzusatz hinter dem Ort
 const FERIENKURSE = [
   { name: "Osterferien" },
   { name: "Pfingstferien" },
-  { name: "Sommerferien", ort: "Seckenheim", zusatz: "Privatpool, ohne Badeintritt" },
+  { name: "Sommerferien" },
 ];

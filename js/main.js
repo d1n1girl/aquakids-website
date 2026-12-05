@@ -547,12 +547,6 @@ function setupBookingForm() {
 
 // Kartenliste und Formularauswahl der Ferien-Intensivkurse, gespeist aus
 // FERIENKURSE in js/preise-data.js.
-function ferienzeitZeile(kurs) {
-  if (!kurs.ort) return kurs.name;
-  const ort = kurs.zusatz ? kurs.ort + " (" + kurs.zusatz + ")" : kurs.ort;
-  return kurs.name + " in " + ort;
-}
-
 function renderFerienkurse() {
   if (typeof FERIENKURSE === "undefined" || !FERIENKURSE.length) return;
   if (typeof FERIEN_INTENSIV === "undefined") return;
@@ -567,16 +561,33 @@ function renderFerienkurse() {
         euroBetrag(intensiv.preisProKind) +
         " pro Kind je " +
         intensiv.dauerMinuten +
-        " Minuten</li>",
-      "<li>" + intensiv.termineProWoche.join(" oder ") + " Termine pro Woche</li>",
+        " Minuten Schwimmzeit</li>",
+      "<li>In den Ferien bis zu " +
+        Math.max.apply(null, intensiv.termineProWoche) +
+        " Termine pro Woche</li>",
     ];
+    if (intensiv.ort) {
+      punkte.push(
+        "<li>In " +
+          intensiv.ort +
+          (intensiv.zusatz ? ", " + intensiv.zusatz : "") +
+          "</li>"
+      );
+    }
     if (intensiv.ferienkarte) punkte.push("<li>Als Ferienkarte buchbar</li>");
     if (intensiv.zusehen) punkte.push("<li>Platz zum Zusehen für die Eltern</li>");
     punkte.push(
       "<li><strong>Ferienzeiten:</strong> " +
-        FERIENKURSE.map(ferienzeitZeile).join(" · ") +
+        FERIENKURSE.map((k) => k.name).join(" · ") +
         "</li>"
     );
+    if (intensiv.ausserhalbFerien) {
+      punkte.push("<li>" + intensiv.ausserhalbFerien + "</li>");
+    }
+    if (intensiv.start) punkte.push("<li><strong>" + intensiv.start + "</strong></li>");
+    if (intensiv.vorverkauf) {
+      punkte.push("<li><strong>" + intensiv.vorverkauf + "</strong></li>");
+    }
     liste.innerHTML = punkte.join("");
   }
 
