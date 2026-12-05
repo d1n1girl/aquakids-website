@@ -1877,27 +1877,44 @@ footer.site-footer a {
   padding: 4px 2px 2px;
 }
 
+/* minmax(0, 1fr) statt 1fr: sonst machen die langen Markentexte ihre
+   Spalten breiter und die Stunden stehen nicht mehr unter ihrer Marke. */
 .lauf-spur {
   display: grid;
-  grid-template-columns: repeat(11, 1fr);
+  grid-template-columns: repeat(11, minmax(0, 1fr));
   grid-template-rows: auto auto auto;
   row-gap: 10px;
   align-items: center;
   min-width: 480px;
 }
 
-/* Die durchgehende Linie liegt hinter den Punkten. */
-.lauf-spur::before {
-  content: "";
+/* Eigenes Raster für die Stunden. Ohne diesen Container bekämen die Punkte
+   zwar ihre Zeile, aber keine Spalte, und die automatische Platzierung
+   schöbe sie hinter die Marken in neue Spalten. */
+.lauf-stunden {
   grid-row: 2;
   grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  align-items: center;
+}
+
+/* Die durchgehende Linie liegt hinter den Punkten. */
+.lauf-stunden::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
   height: 3px;
+  margin-top: -1.5px;
   border-radius: 2px;
   background: var(--color-border);
 }
 
 .lauf-punkt {
-  grid-row: 2;
+  position: relative;
   justify-self: center;
   width: 34px;
   height: 34px;
