@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://aquakids-rn.de/" />
 <meta property="og:image" content="https://aquakids-rn.de/img/hero-unterwasser.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="css/style.css?v=36" />
+<link rel="stylesheet" href="css/style.css?v=37" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,6 +65,10 @@
     </nav>
 
     <div class="nav-actions">
+      <div class="sprachwahl" role="group" aria-label="Sprache wählen">
+        <button type="button" class="sprach-knopf aktiv" data-sprache="de" aria-pressed="true" title="Deutsch"><span aria-hidden="true">🇩🇪</span><span class="sr-only">Deutsch</span></button>
+        <button type="button" class="sprach-knopf" data-sprache="en" aria-pressed="false" title="English"><span aria-hidden="true">🇬🇧</span><span class="sr-only">English</span></button>
+      </div>
       <div class="nav-cta-gruppe">
         <a class="btn-nav-cta" href="#kontakt">
           <span class="long">Platz anfragen</span>
@@ -206,7 +210,7 @@
       <div class="lauf reveal">
         <div class="lauf-rahmen">
           <div class="lauf-spur">
-            <span class="lauf-marke lauf-marke-rueckmeldung">Rückmeldung</span>
+            <span class="lauf-marke lauf-marke-rueckmeldung">Feedback</span>
 
             <div class="lauf-stunden">
               <span class="lauf-punkt lauf-punkt-start">0</span>
@@ -237,10 +241,11 @@
           </p>
         </details>
         <details class="lauf-info">
-          <summary><span class="lauf-info-nr">4 bis 6</span> Rückmeldung</summary>
+          <summary><span class="lauf-info-nr">4. bis 6.</span> Feedback zum Fortschritt</summary>
           <p>
-            Du bekommst eine neue Rückmeldung zum Fortschritt und zum Verhalten im Wasser. Dazu
-            schätze ich ein, nach welcher Stunde die Pause sinnvoll ist.
+            Zwischen der vierten und der sechsten Schwimmstunde bekommst du Feedback zum
+            Fortschritt und zum Verhalten im Wasser. Dazu schätze ich ein, nach welcher Stunde
+            die Pause sinnvoll ist.
           </p>
         </details>
         <details class="lauf-info">
@@ -318,7 +323,7 @@
         <h3>Gut zu wissen</h3>
         <ul>
           <li><span aria-hidden="true">⏳</span> Zehnerkarten und Gutscheine 3&nbsp;Jahre gültig</li>
-          <li><span aria-hidden="true">📅</span> Absage bis 24&nbsp;Std. vorher kostenfrei</li>
+          <li><span aria-hidden="true">📅</span> Absage bis 24&nbsp;Std. vorher kostenfrei, danach wird die Stunde berechnet und kann nicht kostenfrei nachgeholt werden</li>
           <li><span aria-hidden="true">💳</span> Zahlung per Überweisung oder PayPal</li>
           <li><span aria-hidden="true">🎟️</span> Badeintritt fürs Kind nicht im Preis enthalten, in Seckenheim fällt keiner an. Meinen eigenen Eintritt zahle ich selbst</li>
         </ul>
@@ -846,6 +851,7 @@
 
 <script src="js/preise-data.js?v=9"></script>
 <script src="js/pools-data.js?v=6"></script>
-<script src="js/main.js?v=16"></script>
+<script src="js/sprache.js?v=1"></script>
+<script src="js/main.js?v=17"></script>
 </body>
 </html>

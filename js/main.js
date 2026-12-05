@@ -22,6 +22,8 @@ document.addEventListener("DOMContentLoaded", () => {
   renderKursorte();
   setupWunschortAuswahl();
   setupDetailsPerAnker();
+  // Muss zuletzt laufen: übersetzt auch die eben erzeugten Inhalte.
+  if (typeof setupSprache === "function") setupSprache();
 });
 
 function renderKursorte() {
