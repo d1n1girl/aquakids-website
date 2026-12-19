@@ -1,0 +1,41 @@
+/* Design-Überschreibung: Blau und Weiß, Glas-Oberflächen, Vollbild-Hintergrund.
+   Lädt nach style.css und überschreibt nur das Nötige. */
+
+:root {
+  --color-coral: #17a3c9;      /* Akzent: Blau, kein Grün, kein Orange */
+  --color-coral-dark: #0b6fa8; /* Buttons mit weißer Schrift */
+}
+
+/* Hero: Vollbreite mit Unterwasser-Bild */
+.hero {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(7, 44, 74, 0.55) 0%, rgba(11, 111, 168, 0.35) 100%),
+    url("../img/hero-unterwasser.jpg") center / cover no-repeat fixed;
+  color: #fff;
+  border-radius: 0;
+}
+.hero h1, .hero p, .hero p.lead { color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.25); }
+
+/* Glas-Karten */
+.card, .card-grid > *, .kursort-zuhause-karte, .phone-box {
+  background: rgba(255, 255, 255, 0.55) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 10px 40px rgba(11, 60, 93, 0.12) !important;
+}
+
+/* Abschnitte mit sanftem Verlauf statt Flachfarbe */
+section.alt {
+  background: linear-gradient(180deg, #dff1f9 0%, #f4fbfe 100%) !important;
+}
+
+/* Glas-Buttons für Sekundäraktionen */
+.btn-nav-cta, .btn-coral {
+  box-shadow: 0 6px 20px rgba(11, 111, 168, 0.35);
+}
+
+/* Tastatur-Fokus sichtbar bleiben lassen */
+a:focus-visible, button:focus-visible { outline: 3px solid #0b6fa8; outline-offset: 2px; }
