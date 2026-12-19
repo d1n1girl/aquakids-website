@@ -6,7 +6,7 @@ const PREISE = {
   kennenlern: {
     name: "Kennenlernstunde",
     dauerMinuten: 30,
-    preis: 45,
+    preis: 40,
   },
   privat: {
     name: "Privatunterricht",
