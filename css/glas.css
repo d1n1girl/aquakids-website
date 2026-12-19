@@ -39,3 +39,11 @@ section.alt {
 
 /* Tastatur-Fokus sichtbar bleiben lassen */
 a:focus-visible, button:focus-visible { outline: 3px solid #0b6fa8; outline-offset: 2px; }
+
+/* Glasbaustein wie im Kundenportal: heller Rand, feiner Lichtrand oben */
+.card, .card-grid > *, .kursort-zuhause-karte, .phone-box {
+  background: linear-gradient(160deg, rgba(255,255,255,.6), rgba(255,255,255,.3)) !important;
+  border: 1px solid rgba(255,255,255,.85) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 16px 44px rgba(7,44,74,.18) !important;
+}
+.btn-whatsapp:hover { background: #085a88 !important; }

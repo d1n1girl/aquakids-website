@@ -135,9 +135,9 @@
 :root {
   --color-primary: #17a3c9;
   --color-primary-dark: #0b6fa8;
-  --color-accent: #17a3c9; /* bewusst kein drittes Farbsystem: Blau + Weiß + Grün als einziger Akzent */
-  --color-coral: #34c3a1; /* Akzent: Seegrün (vorher Orange) */
-  --color-coral-dark: #0f766e; /* Buttons mit weißer Schrift: Kontrast ca. 5,5 : 1 */
+  --color-accent: #17a3c9; /* bewusst kein drittes Farbsystem: Blau + Weiß als einziger Akzent */
+  --color-coral: #17a3c9; /* Akzent: Blau */
+  --color-coral-dark: #0b6fa8; /* Buttons mit weißer Schrift: Kontrast ca. 5,5 : 1 */
   --color-bg: #ffffff;
   --color-bg-alt: #eaf7fb;
   --color-white: #ffffff;
@@ -499,7 +499,7 @@ nav.main-nav a:hover {
 }
 
 .btn-whatsapp:hover {
-  background: #9a3412;
+  background: #085a88;
 }
 
 .btn-coral {
@@ -509,7 +509,7 @@ nav.main-nav a:hover {
 }
 
 .btn-coral:hover {
-  background: #9a3412;
+  background: #085a88;
 }
 
 .senden-wege {
