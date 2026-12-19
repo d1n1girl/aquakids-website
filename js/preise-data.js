@@ -11,16 +11,16 @@ const PREISE = {
   privat: {
     name: "Privatunterricht",
     dauerMinuten: 45,
-    preis: 90,
-    zehnerkarte: 850,
+    preis: 95,
+    zehnerkarte: 900,
     zehnerkarteErsparnis: 50,
   },
   duo: {
     name: "Duo-Unterricht",
     dauerMinuten: 45,
     // Optional moeglich: dauerBisMinuten: 50 ergaebe die Anzeige "45 bis 50 Minuten".
-    preisProKind: 65,
-    zehnerkarteProKind: 600,
+    preisProKind: 70,
+    zehnerkarteProKind: 650,
     zehnerkarteErsparnisProKind: 50,
     kinder: 2, // Gesamtbeträge (130 € / 1.200 €) werden daraus automatisch berechnet
   },
@@ -75,7 +75,7 @@ const AKTIONEN = {
 const FERIEN_INTENSIV = {
   format: "Duo-Unterricht für zwei Kinder",
   dauerMinuten: 30,
-  preisProKind: 30,
+  preisProKind: 35,
   termineProWoche: [2, 3],
   ort: "Seckenheim, Mannheim",
   zusatz: "Privatpool, ohne Badeintritt",
