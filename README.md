@@ -11,11 +11,11 @@ Kein Build-Schritt nötig, reines HTML/CSS/JS. Live unter https://aquakids-rn.de
 - `css/style.css`, `js/main.js`: Design und Interaktivität (Menü, WhatsApp-Formulare, Preiskarten)
 - `js/preise-data.js`: **zentrale Preisliste**. Preise nur hier ändern; Preiskarten,
   Formular-Optionen und WhatsApp-Anfragetexte werden automatisch daraus erzeugt
-- `js/pools-data.js`: **Kursorte** (Wochenplan). Orte und Wochentage nur hier ändern; Kapitel "Kursorte" und die
+- `js/pools-data.js`: **Kursorte nach Jahreszeit** (Nov. bis März Wochenplan, April bis Okt. nur Seckenheim). Zeiträume, Orte und Wochentage nur hier ändern; Kapitel "Kursorte" und die
   Auswahl "Wunschort" im Formular werden automatisch daraus erzeugt
 - `fonts/`: Schriftarten lokal gehostet (kein Abruf bei Google, wichtig für den Datenschutz)
 - `img/`: Fotos (vor dem Einfügen auf passende Größe verkleinern, ca. 600–800 px Breite reichen)
-- `_headers`, `_redirects`: Reste von Netlify, werden bei GitHub Pages nicht ausgewertet (können gelöscht werden)
+- `_headers`, `_redirects`: Reste von Netlify, werden bei GitHub Pages nicht ausgewertet. Die Sicherheitsregeln (Content-Security-Policy, Referrer) stehen deshalb als `<meta>`-Tag im `<head>` jeder HTML-Seite
 - `CNAME`: Domain für GitHub Pages (aquakids-rn.de), nicht löschen
 - `img/logo.png` (Logo komplett), `img/logo-mark.png` (nur Schwimmer-Symbol, Kopfzeile), `favicon.png`, `apple-touch-icon.png`: Logo und Browser-Icons
 - `robots.txt`, `sitemap.xml`: Suchmaschinen-Angaben (Domain: aquakids-rn.de)

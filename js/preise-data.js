@@ -11,18 +11,18 @@ const PREISE = {
   privat: {
     name: "Privatunterricht",
     dauerMinuten: 45,
-    preis: 85,
-    zehnerkarte: 800,
+    preis: 90,
+    zehnerkarte: 850,
     zehnerkarteErsparnis: 50,
   },
   duo: {
     name: "Duo-Unterricht",
     dauerMinuten: 45,
     // Optional moeglich: dauerBisMinuten: 50 ergaebe die Anzeige "45 bis 50 Minuten".
-    preisProKind: 60,
-    zehnerkarteProKind: 550,
+    preisProKind: 65,
+    zehnerkarteProKind: 600,
     zehnerkarteErsparnisProKind: 50,
-    kinder: 2, // Gesamtbeträge (120 € / 1.100 €) werden daraus automatisch berechnet
+    kinder: 2, // Gesamtbeträge (130 € / 1.200 €) werden daraus automatisch berechnet
   },
 };
 

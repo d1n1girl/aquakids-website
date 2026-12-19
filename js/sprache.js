@@ -16,12 +16,11 @@ const TEXTE_EN = {
   "Kursorte": "Locations",
   "Kontakt": "Contact",
   "Platz anfragen": "Request a place",
-  "Wenige Plätze verfügbar": "Few places available",
+  "Kennenlernstunde 40 €": "Trial lesson €40",
   "Hauptnavigation": "Main navigation",
   "Menü öffnen": "Open menu",
 
   // Start
-  "Nur noch wenige Plätze frei": "Only a few places left",
   "Schwimmen lernen mit Spaß in Mannheim & Heidelberg":
     "Learning to swim with fun in Mannheim and Heidelberg",
   "Privater 1:1-Schwimmunterricht für Kinder ab 6 Jahren.":
@@ -49,8 +48,8 @@ const TEXTE_EN = {
 
   // Ablauf
   "So läuft der Unterricht ab": "How the lessons work",
-  "In zehn Stunden lernt dein Kind die Technik. Danach folgt eine Pause, in der sich das Gelernte festigt.":
-    "Your child learns the technique in ten lessons. A break follows, in which what they learned settles in.",
+  "Meist lernt dein Kind die Technik in zehn Stunden, bei ängstlichen Kindern kann es länger dauern. Danach folgt eine Pause, in der sich das Gelernte festigt.":
+    "Most children learn the technique in ten lessons; anxious children may need longer. A break follows, in which what they learned settles in.",
   "Feedback": "Feedback",
   "Deutsch": "German",
   "English": "English",
@@ -95,7 +94,7 @@ const TEXTE_EN = {
   "Flexible Termine": "Flexible appointments",
 
   // Preise
-  "🐳 Nur noch wenige Plätze verfügbar": "🐳 Only a few places left",
+  "🐳 Begrenzte Plätze": "🐳 Limited places",
   "✔ Festpreise.": "✔ Fixed prices.",
   "✔ Keine Fahrtkosten.": "✔ No travel costs.",
   "✔ Keine versteckten Kosten.": "✔ No hidden costs.",
@@ -109,7 +108,7 @@ const TEXTE_EN = {
   "Bei guter Konzentration bis 50 Minuten.":
     "Up to 50 minutes when concentration is good.",
   "Zehnerkarte:": "Ten lesson card:",
-  "💙 Beliebteste Wahl": "💙 Most popular choice",
+  "💙 Günstiger zu zweit": "💙 Cheaper as a pair",
   "Duo-Unterricht": "Duo lessons",
   "45 Minuten · zwei Kinder": "45 minutes · two children",
   "pro Kind": "per child",
@@ -120,7 +119,7 @@ const TEXTE_EN = {
   "Zehnerkarten und Gutscheine 3 Jahre gültig":
     "Ten lesson cards and vouchers valid for 3 years",
   "Absage bis 24 Std. vorher kostenfrei": "Free cancellation up to 24 hours before",
-  "Zahlung per Überweisung oder PayPal": "Payment by bank transfer or PayPal",
+  "Zahlung per Überweisung": "Payment by bank transfer",
   "Badeintritt fürs Kind nicht im Preis enthalten, in Seckenheim fällt keiner an. Meinen eigenen Eintritt zahle ich selbst":
     "Pool entry for the child is not included; in Seckenheim there is none. I pay my own entry myself",
   "Alle Bedingungen im Einzelnen stehen in den": "All conditions in detail are in the",
@@ -132,14 +131,14 @@ const TEXTE_EN = {
 
   // Kurse
   "Meine Schwimmkurse": "My courses",
-  "Technik in zehn Stunden": "Technique in ten lessons",
+  "Technik in rund zehn Stunden": "Technique in about ten lessons",
   "Technikerlernkurs": "Technique course",
   "Sicher im Wasser fühlen und Auftrieb spüren":
     "Feeling safe in the water and sensing buoyancy",
   "Vorankommen im Wasser": "Moving forward in the water",
   "Saubere Schwimmtechnik aufbauen": "Building a clean swimming technique",
-  "In zehn Schwimmstunden sitzt die Technik":
-    "The technique is there after ten lessons",
+  "Meist sitzt die Technik nach zehn Schwimmstunden":
+    "Usually the technique is there after ten lessons",
   "Danach folgt die Pause, in der ihr selbst ins Schwimmbad geht und übt.":
     "Then comes the break, in which you go to the pool yourselves and practise.",
   "Ab Dezember 2027": "From December 2027",
@@ -262,8 +261,8 @@ const TEXTE_EN = {
     "Swimwear and a towel. I provide goggles and equipment.",
   "Wie viele Stunden werden ungefähr gebraucht?": "Roughly how many lessons are needed?",
   "Was passiert, wenn mein Kind krank ist?": "What happens if my child is ill?",
-  "Bis 24 Stunden vorher per WhatsApp absagen, dann entstehen keine Kosten und wir finden einen Ersatztermin.":
-    "Cancel by WhatsApp up to 24 hours before, then there is no charge and we find another date.",
+  "Bis 24 Stunden vorher per WhatsApp, Telefon oder E-Mail absagen, dann entstehen keine Kosten und wir finden einen Ersatztermin. Bei späterer Absage wird die Stunde berechnet. Ferienkurse werden nicht nachgeholt, den Platz kannst du aber an ein anderes Kind weitergeben.":
+    "Cancel at least 24 hours ahead via WhatsApp, phone or email; then there is no charge and we find a new date. Later cancellations are charged. Holiday course sessions are not made up, but you can pass the place on to another child.",
   "Wie melde ich mich an?": "How do I sign up?",
   "Per WhatsApp, Anruf oder über das Formular unten.":
     "By WhatsApp, by phone or using the form below.",
@@ -286,13 +285,13 @@ const TEXTE_EN = {
   "Erwachsene/r": "Adult",
   "Alter": "Age",
   "Wunschort": "Preferred location",
-  "Neckarau (Dienstag)": "Neckarau (Tuesday)",
-  "Eppelheim (Mittwoch)": "Eppelheim (Wednesday)",
-  "Heddesheim (Donnerstag)": "Heddesheim (Thursday)",
-  "Weinheim (Freitag)": "Weinheim (Friday)",
-  "Rohrbach (Samstag)": "Rohrbach (Saturday)",
-  "Seckenheim (Intensivkurse)": "Seckenheim (intensive courses)",
-  "Bei mir zu Hause (eigener Pool)": "At my home (own pool)",
+  "Neckarau (Dienstag, Nov. bis März)": "Neckarau (Tuesday, Nov to March)",
+  "Eppelheim (Mittwoch, Nov. bis März)": "Eppelheim (Wednesday, Nov to March)",
+  "Heddesheim (Donnerstag, Nov. bis März)": "Heddesheim (Thursday, Nov to March)",
+  "Weinheim (Freitag, Nov. bis März)": "Weinheim (Friday, Nov to March)",
+  "Rohrbach (Samstag, Nov. bis März)": "Rohrbach (Saturday, Nov to March)",
+  "Seckenheim (April bis Okt.)": "Seckenheim (April to Oct)",
+  "Bei mir zu Hause (eigener Pool, Nov. bis März)": "At my home (own pool, Nov to March)",
   "Flexibel": "Flexible",
   "Wunschtermin": "Preferred date",
   "Einzel- oder Duo-Unterricht?": "Single or duo lessons?",
@@ -302,6 +301,20 @@ const TEXTE_EN = {
   "Nachricht (optional)": "Message (optional)",
   "Ich akzeptiere die": "I accept the",
   "und die": "and the",
+  "Per WhatsApp senden": "Send via WhatsApp",
+  "Schon bei mir gewesen? Scannen und auf Google bewerten.": "Had lessons with me? Scan and leave a Google review.",
+  "Per E-Mail senden": "Send by email",
+  "Wie ich mit deinen Angaben umgehe, steht in der": "How I handle your details is explained in the",
+  "Beim Absenden öffnet sich WhatsApp oder dein E-Mail-Programm mit vorausgefüllter Nachricht. Erst wenn du sie dort abschickst, erreicht sie mich.":
+    "Sending opens WhatsApp or your email app with a prepared message. It only reaches me once you send it there.",
+  "Endpreise, keine Umsatzsteuer. Badeintritt kommt dazu, außer in Seckenheim.":
+    "Final prices, no VAT. Pool entry is extra, except in Seckenheim.",
+  "Ferienkurse haben feste Termine: Verpasste Einheiten werden nicht nachgeholt und nicht erstattet. Kann dein Kind nicht kommen, darfst du den Platz nach kurzer Nachricht an ein anderes Kind weitergeben.":
+    "Holiday courses have fixed dates: missed sessions are not made up or refunded. If your child can't come, you may pass the place on to another child after letting me know.",
+  "November bis März": "November to March",
+  "April bis Oktober": "April to October",
+  "Alle Kurse": "All courses",
+  "Mannheim, beim Rathaus, Privatpool, ohne Badeintritt": "Mannheim, near the town hall, private pool, no entry fee",
   "Datenschutzerklärung": "privacy policy",
   "Anfrage senden": "Send enquiry",
   "Beim Absenden öffnet sich WhatsApp mit vorausgefüllter Nachricht. Erst wenn du sie dort abschickst, erreicht sie mich.":

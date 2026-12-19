@@ -2,43 +2,85 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin />
-<title>Schwimmunterricht Heidelberg &amp; Mannheim | AquaKids Rhein-Neckar</title>
+<title>Schwimmkurs für Kinder in Mannheim &amp; Heidelberg | AquaKids Rhein-Neckar</title>
 <meta name="description" content="Privater Schwimmunterricht in Heidelberg &amp; Mannheim für Kinder ab 6 Jahren und Erwachsene. Geduldig, 1:1, spielerisch. Jetzt Termin per WhatsApp anfragen." />
 <link rel="canonical" href="https://aquakids-rn.de/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="de_DE" />
 <meta property="og:site_name" content="AquaKids Rhein-Neckar" />
-<meta property="og:title" content="Schwimmunterricht Heidelberg & Mannheim | AquaKids Rhein-Neckar" />
+<meta property="og:title" content="Schwimmkurs für Kinder in Mannheim & Heidelberg | AquaKids Rhein-Neckar" />
 <meta property="og:description" content="Privater Schwimmunterricht für Kinder ab 6 Jahren und Erwachsene in Mannheim und Heidelberg. Geduldig, individuell und persönlich." />
 <meta property="og:url" content="https://aquakids-rn.de/" />
-<meta property="og:image" content="https://aquakids-rn.de/img/hero-unterwasser.jpg" />
+<meta property="og:image" content="https://aquakids-rn.de/img/vorschau-teilen.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="css/style.css?v=39" />
+<link rel="stylesheet" href="css/style.css?v=43" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SportsActivityLocation",
+  "@type": "LocalBusiness",
   "name": "AquaKids Rhein-Neckar",
-  "description": "Privater Schwimmunterricht für Kinder ab 6 Jahren und Erwachsene in Mannheim und Heidelberg.",
+  "description": "Privater Schwimmunterricht für Kinder ab 6 Jahren in Mannheim und Heidelberg: 1:1, Duo und Ferien-Intensivkurse.",
   "url": "https://aquakids-rn.de/",
   "telephone": "+4915203611552",
   "email": "aquakidsrheinneckar@gmail.com",
-  "priceRange": "40€-85€",
-  "areaServed": [
-    { "@type": "City", "name": "Mannheim" },
-    { "@type": "City", "name": "Heidelberg" },
-    { "@type": "City", "name": "Weinheim" },
-    { "@type": "City", "name": "Eppelheim" },
-    { "@type": "City", "name": "Heddesheim" }
-  ],
-  "image": "https://aquakids-rn.de/img/hero-unterwasser.jpg",
+  "image": "https://aquakids-rn.de/img/vorschau-teilen.jpg",
   "logo": "https://aquakids-rn.de/img/logo.png",
-  "sameAs": ["https://maps.app.goo.gl/8mJAWNPspA1C7y219"]
+  "priceRange": "40 € bis 90 € je Einheit",
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Mannheim"
+    },
+    {
+      "@type": "City",
+      "name": "Heidelberg"
+    },
+    {
+      "@type": "City",
+      "name": "Weinheim"
+    },
+    {
+      "@type": "City",
+      "name": "Eppelheim"
+    },
+    {
+      "@type": "City",
+      "name": "Heddesheim"
+    }
+  ],
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "name": "Kennenlernstunde (30 Min.)",
+      "price": "40",
+      "priceCurrency": "EUR"
+    },
+    {
+      "@type": "Offer",
+      "name": "Privatunterricht (45 Min.)",
+      "price": "90",
+      "priceCurrency": "EUR"
+    },
+    {
+      "@type": "Offer",
+      "name": "Duo-Unterricht (45 Min., je Kind)",
+      "price": "65",
+      "priceCurrency": "EUR"
+    }
+  ],
+  "sameAs": [
+    "https://maps.app.goo.gl/8mJAWNPspA1C7y219"
+  ]
 }
 </script>
 </head>
@@ -61,11 +103,17 @@
         <li><a href="#kursorte">Kursorte</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
+        <li class="nav-sprache">
+          <div class="sprachwahl" role="group" aria-label="Sprache wählen (Menü)">
+            <button type="button" class="sprach-knopf aktiv" data-sprache="de" aria-pressed="true" title="Deutsch">DE<span class="sr-only"> Deutsch</span></button>
+            <button type="button" class="sprach-knopf" data-sprache="en" aria-pressed="false" title="English">EN<span class="sr-only"> English</span></button>
+          </div>
+        </li>
       </ul>
     </nav>
 
     <div class="nav-actions">
-      <div class="sprachwahl" role="group" aria-label="Sprache wählen">
+      <div class="sprachwahl sprachwahl-kopf" role="group" aria-label="Sprache wählen">
         <button type="button" class="sprach-knopf aktiv" data-sprache="de" aria-pressed="true" title="Deutsch">DE<span class="sr-only"> Deutsch</span></button>
         <button type="button" class="sprach-knopf" data-sprache="en" aria-pressed="false" title="English">EN<span class="sr-only"> English</span></button>
       </div>
@@ -73,7 +121,7 @@
         <a class="btn-nav-cta" href="#kontakt">
           <span class="long">Platz anfragen</span>
         </a>
-        <span class="nav-cta-hinweis">Wenige Plätze verfügbar</span>
+        <span class="nav-cta-hinweis">Kennenlernstunde 40 €</span>
       </div>
       <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
     </div>
@@ -89,8 +137,6 @@
     </div>
     <div class="container hero-inner">
       <div>
-        <!-- Verfügbarkeit monatlich aktuell halten: Anzahl der Plätze und Monat anpassen. -->
-        <div class="availability-badge">Nur noch wenige Plätze frei</div>
         <h1>Schwimmen lernen mit Spaß in Mannheim &amp; Heidelberg</h1>
         <p class="lead">
           Privater 1:1-Schwimmunterricht für Kinder ab 6 Jahren.
@@ -101,9 +147,9 @@
         </div>
       </div>
       <div class="hero-illustration">
-        <img src="img/hero-unterwasser.jpg"
+        <picture><source srcset="img/hero-unterwasser.webp" type="image/webp" /><img src="img/hero-unterwasser.jpg"
              alt="Aquarell-Illustration: Ein Mädchen taucht mit Schwimmbrille durch klares Wasser, umgeben von bunten Fischen"
-             width="736" height="736" fetchpriority="high" />
+             width="736" height="736" fetchpriority="high" /></picture>
       </div>
     </div>
     <div class="wave-divider" aria-hidden="true">
@@ -118,14 +164,14 @@
     <div class="container about-grid">
       <div class="reveal ueber-mich-dreieck">
         <div class="foto-wrapper foto-wrapper-oben" title="Strg + Mausrad zum Zoomen">
-          <img src="img/ueber-mich-portrait.jpg" alt="Nadine Reinhard, Portrait" class="foto-oben" width="800" height="1200" loading="lazy" decoding="async" />
+          <picture><source srcset="img/ueber-mich-portrait.webp" type="image/webp" /><img src="img/ueber-mich-portrait.jpg" alt="Nadine Reinhard, Portrait" class="foto-oben" width="800" height="1200" loading="lazy" decoding="async" /></picture>
         </div>
         <div class="foto-unten-reihe">
           <div class="foto-wrapper foto-wrapper-unten" tabindex="0" role="button" aria-label="Dieses Foto groß anzeigen" title="Anklicken zum Tauschen">
-            <img src="img/ueber-mich.jpg" alt="Nadine Reinhard, Schwimmlehrerin bei AquaKids Rhein-Neckar" class="foto-unten" width="600" height="800" loading="lazy" decoding="async" />
+            <picture><source srcset="img/ueber-mich.webp" type="image/webp" /><img src="img/ueber-mich.jpg" alt="Nadine Reinhard, Schwimmlehrerin bei AquaKids Rhein-Neckar" class="foto-unten" width="600" height="800" loading="lazy" decoding="async" /></picture>
           </div>
           <div class="foto-wrapper foto-wrapper-unten" tabindex="0" role="button" aria-label="Dieses Foto groß anzeigen" title="Anklicken zum Tauschen">
-            <img src="img/ueber-mich-pool.jpg" alt="Nadine Reinhard beim Schwimmen mit ihrem Hund" class="foto-unten" width="600" height="800" loading="lazy" decoding="async" />
+            <picture><source srcset="img/ueber-mich-pool.webp" type="image/webp" /><img src="img/ueber-mich-pool.jpg" alt="Nadine Reinhard beim Schwimmen mit ihrem Hund" class="foto-unten" width="600" height="800" loading="lazy" decoding="async" /></picture>
           </div>
         </div>
       </div>
@@ -133,6 +179,13 @@
         <h2 class="section-title" style="text-align:left">Über mich</h2>
         <p class="ueber-mich-intro">Ich bin Nadine, 22, aus Mannheim. Geduldig, spielerisch, durchsetzungsstark, energiegeladen und rücksichtsvoll. Ich habe ADHS, bin kreativ und liebe es, spielerisch Blödsinn zu machen.</p>
         <ul class="qualifications">
+          <li class="qualification-item">
+            <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" fill="var(--color-primary)"/>
+              <path d="M15 24 L21 30 L33 17" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Erfahrung in einer Schwimmschule seit Juni 2025</span>
+          </li>
           <li class="qualification-item">
             <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
               <path d="M18 4 L24 16 L30 4" fill="none" stroke="var(--color-primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -177,13 +230,6 @@
             <span>Erste-Hilfe-Kurs, alle 2 Jahre aufgefrischt</span>
           </li>
           <li class="qualification-item">
-            <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
-              <circle cx="24" cy="24" r="20" fill="var(--color-primary)"/>
-              <path d="M15 24 L21 30 L33 17" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Erfahrung in einer Schwimmschule seit Juni 2025</span>
-          </li>
-          <li class="qualification-item">
             <span class="qualification-flaggen" aria-hidden="true">🇩🇪 🇬🇧</span>
             <span>Unterricht auf Deutsch und Englisch</span>
           </li>
@@ -194,6 +240,11 @@
           </svg>
           <span>Bewertungen auf Google ansehen</span>
         </a>
+        <!-- QR-Code führt zum Google-Profil. Neuer Link? QR neu erzeugen (img/qr-google-bewertung.svg und .png). -->
+        <figure class="google-qr">
+          <img src="img/qr-google-bewertung.svg" alt="QR-Code zu meinem Google-Profil" width="150" height="150" loading="lazy" />
+          <figcaption>Schon bei mir gewesen? Scannen und auf Google bewerten.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -203,8 +254,8 @@
     <div class="container">
       <h2 class="section-title reveal">So läuft der Unterricht ab</h2>
       <p class="section-subtitle reveal">
-        In zehn Stunden lernt dein Kind die Technik. Danach folgt eine Pause, in der sich das
-        Gelernte festigt.
+        Meist lernt dein Kind die Technik in zehn Stunden, bei ängstlichen Kindern kann es länger
+        dauern. Danach folgt eine Pause, in der sich das Gelernte festigt.
       </p>
 
       <p class="lauf-wunsch reveal">
@@ -307,7 +358,7 @@
 
   <!-- Preise -->
   <section class="alt" id="preise">
-    <span class="ecke-badge">🐳 Nur noch wenige Plätze verfügbar</span>
+    <span class="ecke-badge">🐳 Begrenzte Plätze</span>
     <div class="container">
       <h2 class="section-title reveal">Preise</h2>
 
@@ -317,7 +368,7 @@
         <span>✔ Keine versteckten Kosten.</span>
       </p>
       <p class="preis-fussnote reveal">
-        Endpreise, keine Umsatzsteuer.
+        Endpreise, keine Umsatzsteuer. Badeintritt kommt dazu, außer in Seckenheim.
       </p>
 
       <!-- Die Preiskarten entstehen automatisch aus js/preise-data.js – Preise NUR dort ändern. -->
@@ -328,7 +379,7 @@
         <ul>
           <li><span aria-hidden="true">⏳</span> Zehnerkarten und Gutscheine 3&nbsp;Jahre gültig</li>
           <li><span aria-hidden="true">📅</span> Absage bis 24&nbsp;Std. vorher kostenfrei, danach wird die Stunde berechnet und kann nicht kostenfrei nachgeholt werden</li>
-          <li><span aria-hidden="true">💳</span> Zahlung per Überweisung oder PayPal</li>
+          <li><span aria-hidden="true">💳</span> Zahlung per Überweisung</li>
           <li><span aria-hidden="true">🎟️</span> Badeintritt fürs Kind nicht im Preis enthalten, in Seckenheim fällt keiner an. Meinen eigenen Eintritt zahle ich selbst</li>
         </ul>
         <p>Alle Bedingungen im Einzelnen stehen in den <a href="agb.html">AGB</a>.</p>
@@ -360,14 +411,14 @@
                 <path d="M14 28c2-3 5-3 7 0s5 3 7 0 5-3 7 0" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
               </svg>
             </div>
-            <span class="kurs-subline">Technik in zehn Stunden</span>
+            <span class="kurs-subline">Technik in rund zehn Stunden</span>
             <h3>Technikerlernkurs</h3>
           </summary>
           <ul class="leistungen-list">
             <li>Sicher im Wasser fühlen und Auftrieb spüren</li>
             <li>Vorankommen im Wasser</li>
             <li>Saubere Schwimmtechnik aufbauen</li>
-            <li>In zehn Schwimmstunden sitzt die Technik</li>
+            <li>Meist sitzt die Technik nach zehn Schwimmstunden</li>
           </ul>
           <p class="kurs-hinweis">
             Danach folgt die Pause, in der ihr selbst ins Schwimmbad geht und übt.
@@ -497,8 +548,8 @@
   <section id="kursorte">
     <div class="container">
       <h2 class="section-title reveal">Kursorte</h2>
-      <!-- Wochenplan (Dienstag bis Samstag): Orte und Wochentage in js/pools-data.js pflegen -->
-      <div class="card-grid kursorte-grid" id="kursorte-liste">
+      <!-- Kursorte nach Jahreszeit: Orte, Wochentage und Zeiträume in js/pools-data.js pflegen -->
+      <div id="kursorte-liste">
         <article class="card kursort-zuhause-karte reveal">
           <span class="kurs-subline">Nach Absprache</span>
           <h3>Bei dir zu Hause</h3>
@@ -560,7 +611,7 @@
             <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div class="faq-answer">
-            <p>Bis 24&nbsp;Stunden vorher per WhatsApp absagen, dann entstehen keine Kosten und wir finden einen Ersatztermin.</p>
+            <p>Bis 24&nbsp;Stunden vorher per WhatsApp, Telefon oder E-Mail absagen, dann entstehen keine Kosten und wir finden einen Ersatztermin. Bei späterer Absage wird die Stunde berechnet. Ferienkurse werden nicht nachgeholt, den Platz kannst du aber an ein anderes Kind weitergeben.</p>
           </div>
         </div>
         <div class="faq-item">
@@ -604,19 +655,15 @@
           <div>
             <a href="tel:+4915203611552" class="phone-number">+49&nbsp;1520&nbsp;3611552</a>
             <p>Du kannst mich jederzeit anrufen. Ich rufe so schnell wie möglich zurück.</p>
+            <a href="mailto:aquakidsrheinneckar@gmail.com" class="kontakt-mail">aquakidsrheinneckar@gmail.com</a>
           </div>
         </div>
       </div>
 
-      <form class="booking-form reveal" autocomplete="off">
+      <form class="booking-form reveal" autocomplete="on">
         <div class="form-group">
           <label for="name">Dein Name (Elternteil oder du selbst)</label>
-          <input type="text" id="name" name="name" required />
-        </div>
-
-        <div class="form-group">
-          <label for="kindname">Name des Kindes (falls zutreffend)</label>
-          <input type="text" id="kindname" name="kindname" />
+          <input type="text" id="name" name="name" autocomplete="name" required />
         </div>
 
         <div class="form-group">
@@ -670,16 +717,19 @@
         <div class="form-group-checkbox">
           <input type="checkbox" id="agb" name="agb" required />
           <label for="agb">
-            Ich akzeptiere die <a href="agb.html" target="_blank" rel="noopener">AGB</a> und die
-            <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.
+            Ich akzeptiere die <a href="agb.html" target="_blank" rel="noopener">AGB</a>.
           </label>
         </div>
+        <p class="form-hint">Wie ich mit deinen Angaben umgehe, steht in der <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
 
-        <button type="submit" class="btn btn-whatsapp">Anfrage senden</button>
+        <div class="senden-wege">
+          <button type="submit" class="btn btn-whatsapp">Per WhatsApp senden</button>
+          <button type="submit" class="btn btn-outline" data-weg="mail">Per E-Mail senden</button>
+        </div>
 
         <p class="form-status" role="status"></p>
         <p class="form-hint">
-          Beim Absenden öffnet sich WhatsApp mit vorausgefüllter Nachricht. Erst wenn du sie dort abschickst, erreicht sie mich.
+          Beim Absenden öffnet sich WhatsApp oder dein E-Mail-Programm mit vorausgefüllter Nachricht. Erst wenn du sie dort abschickst, erreicht sie mich.
         </p>
       </form>
     </div>
@@ -688,7 +738,7 @@
       <details class="kontakt-extra" id="ferien-reservierung">
         <summary>Intensivkurs in den Ferien: Platz sichern oder Warteliste</summary>
         <p class="form-hint">Start im April 2027 in den Osterferien, Kursort Seckenheim in Mannheim. Tickets im Vorverkauf ab Mitte Dezember.</p>
-        <form class="booking-form" id="ferien-form" autocomplete="off">
+        <form class="booking-form" id="ferien-form" autocomplete="on">
         <fieldset class="wahl-gruppe">
           <legend>Welche Ferien</legend>
           <!-- Die Auswahl entsteht aus FERIENKURSE in js/preise-data.js -->
@@ -708,10 +758,6 @@
           <input type="text" id="fe-name" name="name" required />
         </div>
 
-        <div class="form-group">
-          <label for="fe-kind">Name des Kindes</label>
-          <input type="text" id="fe-kind" name="kindname" required />
-        </div>
 
         <div class="form-group">
           <label for="fe-alter">Alter des Kindes</label>
@@ -753,22 +799,29 @@
         <div class="form-group-checkbox">
           <input type="checkbox" id="fe-agb" name="agb" required />
           <label for="fe-agb">
-            Ich akzeptiere die <a href="agb.html" target="_blank" rel="noopener">AGB</a> und die
-            <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.
+            Ich akzeptiere die <a href="agb.html" target="_blank" rel="noopener">AGB</a>.
           </label>
         </div>
+        <p class="form-hint">Wie ich mit deinen Angaben umgehe, steht in der <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
 
-        <button type="submit" class="btn btn-whatsapp">Anfrage senden</button>
+        <div class="senden-wege">
+          <button type="submit" class="btn btn-whatsapp">Per WhatsApp senden</button>
+          <button type="submit" class="btn btn-outline" data-weg="mail">Per E-Mail senden</button>
+        </div>
 
         <p class="form-status" id="ferien-status" role="status"></p>
         <p class="form-hint">
-          Beim Absenden öffnet sich WhatsApp mit vorausgefüllter Nachricht. Erst wenn du sie dort abschickst, erreicht sie mich. Ein Platz ist erst nach meiner Bestätigung reserviert.
+          Beim Absenden öffnet sich WhatsApp oder dein E-Mail-Programm mit vorausgefüllter Nachricht. Erst wenn du sie dort abschickst, erreicht sie mich. Ein Platz ist erst nach meiner Bestätigung reserviert.
+        </p>
+        <p class="form-hint">
+          Ferienkurse haben feste Termine: Verpasste Einheiten werden nicht nachgeholt und nicht erstattet.
+          Kann dein Kind nicht kommen, darfst du den Platz nach kurzer Nachricht an ein anderes Kind weitergeben.
         </p>
       </form>
       </details>
       <details class="kontakt-extra" id="kooperation">
         <summary>Für Bäder, Schulen &amp; Kindergärten</summary>
-        <form class="booking-form" id="kooperation-form" autocomplete="off">
+        <form class="booking-form" id="kooperation-form" autocomplete="on">
         <div class="form-group">
           <label for="koop-bad">Name der Einrichtung / Ansprechperson (optional)</label>
           <input type="text" id="koop-bad" name="bad" />
@@ -779,17 +832,20 @@
           <textarea id="koop-nachricht" name="nachricht" rows="6" required placeholder="Worum geht es? Feste Zeiten, Konditionen, allgemeines Interesse..."></textarea>
         </div>
 
-        <button type="submit" class="btn btn-whatsapp">Anfrage senden</button>
+        <div class="senden-wege">
+          <button type="submit" class="btn btn-whatsapp">Per WhatsApp senden</button>
+          <button type="submit" class="btn btn-outline" data-weg="mail">Per E-Mail senden</button>
+        </div>
 
         <p class="form-status" id="kooperation-status" role="status"></p>
         <p class="form-hint">
-          Beim Absenden öffnet sich WhatsApp mit vorausgefüllter Nachricht. Erst wenn du sie dort abschickst, erreicht sie mich.
+          Beim Absenden öffnet sich WhatsApp oder dein E-Mail-Programm mit vorausgefüllter Nachricht. Erst wenn du sie dort abschickst, erreicht sie mich.
         </p>
       </form>
       </details>
       <details class="kontakt-extra" id="pool-anbieten">
         <summary>Du hast einen Pool? Als Lernort anbieten</summary>
-        <form class="booking-form" id="pool-angebot-form" autocomplete="off">
+        <form class="booking-form" id="pool-angebot-form" autocomplete="on">
         <div class="form-group">
           <label for="pa-name">Dein Name</label>
           <input type="text" id="pa-name" name="name" required />
@@ -815,11 +871,14 @@
           <textarea id="pa-nachricht" name="nachricht" rows="4" placeholder="Größe/Tiefe des Pools, Beheizung, sonstige Hinweise..."></textarea>
         </div>
 
-        <button type="submit" class="btn btn-whatsapp">Anfrage senden</button>
+        <div class="senden-wege">
+          <button type="submit" class="btn btn-whatsapp">Per WhatsApp senden</button>
+          <button type="submit" class="btn btn-outline" data-weg="mail">Per E-Mail senden</button>
+        </div>
 
         <p class="form-status" id="pool-angebot-status" role="status"></p>
         <p class="form-hint">
-          Beim Absenden öffnet sich WhatsApp mit vorausgefüllter Nachricht. Erst wenn du sie dort abschickst, erreicht sie mich.
+          Beim Absenden öffnet sich WhatsApp oder dein E-Mail-Programm mit vorausgefüllter Nachricht. Erst wenn du sie dort abschickst, erreicht sie mich.
         </p>
       </form>
       </details>
@@ -850,12 +909,12 @@
       <li><a href="agb.html#widerruf">Widerruf</a></li>
     </ul>
   </div>
-  <p class="footer-bottom">&copy; 2026 AquaKids Rhein-Neckar</p>
+  <p class="footer-bottom">&copy; <span class="jahr">2026</span> AquaKids Rhein-Neckar</p>
 </footer>
 
-<script src="js/preise-data.js?v=10"></script>
-<script src="js/pools-data.js?v=6"></script>
-<script src="js/sprache.js?v=4"></script>
-<script src="js/main.js?v=17"></script>
+<script src="js/preise-data.js?v=11"></script>
+<script src="js/pools-data.js?v=7"></script>
+<script src="js/sprache.js?v=7"></script>
+<script src="js/main.js?v=20"></script>
 </body>
 </html>

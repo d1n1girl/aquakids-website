@@ -3,6 +3,8 @@
 const WHATSAPP_NUMBER = "4915203611552"; // Format: Ländercode + Nummer, ohne + oder 0 am Anfang
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Copyright-Jahr im Footer immer aktuell
+  document.querySelectorAll(".jahr").forEach((el) => { el.textContent = new Date().getFullYear(); });
   renderPreisKarten();
   renderAktionen();
   renderFerienkurse();
@@ -17,7 +19,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupUeberMichFotoTausch();
   setupFotoZoom();
   setupSeifenblasen();
-  setupKopierschutz();
   setupButtonBlaeschen();
   renderKursorte();
   setupWunschortAuswahl();
@@ -28,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function renderKursorte() {
   const container = document.getElementById("kursorte-liste");
-  if (!container || typeof KURSORTE === "undefined") return;
+  if (!container || typeof KURSORT_ZEITRAEUME === "undefined") return;
 
   const zeile = (karte, label, text) => {
     if (!text) return;
@@ -40,9 +41,7 @@ function renderKursorte() {
     karte.appendChild(p);
   };
 
-  const zuhause = container.querySelector(".kursort-zuhause-karte");
-
-  KURSORTE.forEach((eintrag) => {
+  const ortKarte = (eintrag) => {
     const karte = document.createElement("article");
     karte.className = "card kursort-karte";
 
@@ -72,17 +71,40 @@ function renderKursorte() {
       link.textContent = "Route in Google Maps";
       karte.appendChild(link);
     }
-    container.insertBefore(karte, zuhause);
+    return karte;
+  };
+
+  // Die Zuhause-Karte steht im HTML und wird in den passenden Zeitraum verschoben.
+  const zuhause = container.querySelector(".kursort-zuhause-karte");
+  if (zuhause) zuhause.remove();
+
+  KURSORT_ZEITRAEUME.forEach((zeitraum) => {
+    const h = document.createElement("h3");
+    h.className = "kursorte-zeitraum";
+    h.textContent = zeitraum.titel;
+    container.appendChild(h);
+
+    const grid = document.createElement("div");
+    grid.className = "card-grid kursorte-grid";
+    zeitraum.orte.forEach((eintrag) => grid.appendChild(ortKarte(eintrag)));
+    if (zeitraum.zuhause && zuhause) grid.appendChild(zuhause.cloneNode(true));
+    container.appendChild(grid);
   });
 }
 
-// Wunschort im Anfrageformular: kommt aus demselben Wochenplan wie das Kapitel "Kursorte".
+// Wunschort im Anfrageformular: kommt aus denselben Daten wie das Kapitel "Kursorte".
 function setupWunschortAuswahl() {
   const select = document.getElementById("ort");
-  if (!select || typeof KURSORTE === "undefined") return;
+  if (!select || typeof KURSORT_ZEITRAEUME === "undefined") return;
 
-  const texte = KURSORTE.map((e) => e.ort + " (" + e.tag + ")");
-  texte.push("Bei mir zu Hause (eigener Pool)", "Flexibel");
+  const texte = [];
+  KURSORT_ZEITRAEUME.forEach((zeitraum) => {
+    zeitraum.orte.forEach((e) => {
+      const wann = e.tag === "Alle Kurse" ? zeitraum.kurz : e.tag + ", " + zeitraum.kurz;
+      texte.push(e.ort + " (" + wann + ")");
+    });
+  });
+  texte.push("Bei mir zu Hause (eigener Pool, Nov. bis März)", "Flexibel");
 
   texte.forEach((text) => {
     const option = document.createElement("option");
@@ -108,21 +130,6 @@ function setupDetailsPerAnker() {
   oeffnen(location.hash.slice(1));
 }
 
-function setupKopierschutz() {
-  // Kopieren ist erlaubt in Eingabefeldern, auf den rechtlichen Seiten und bei den
-  // Kontaktdaten (Telefonnummer), alles andere bleibt geschützt.
-  const erlaubt = (el) =>
-    el && el.closest && el.closest("input, textarea, .legal-page, .phone-box, .allow-copy");
-
-  document.addEventListener("copy", (event) => {
-    const auswahl = window.getSelection();
-    const knoten = auswahl && auswahl.anchorNode;
-    const startEl = knoten ? (knoten.nodeType === 1 ? knoten : knoten.parentElement) : null;
-    if (erlaubt(event.target) || erlaubt(startEl)) return;
-    event.preventDefault();
-  });
-}
-
 function setupSeifenblasen() {
   let rechtsGedrueckt = false;
   let mausX = 0;
@@ -135,6 +142,8 @@ function setupSeifenblasen() {
   document.addEventListener("contextmenu", (event) => {
     const el = event.target;
     if (el && el.closest && el.closest("a, input, textarea, select, button, .legal-page")) return;
+    const auswahl = window.getSelection();
+    if (auswahl && auswahl.toString().trim()) return; // markierter Text: normales Menü zum Kopieren
     event.preventDefault();
   });
 
@@ -233,6 +242,14 @@ function setupUeberMichFotoTausch() {
       fotoOben.alt = fotoUnten.alt;
       fotoUnten.src = obenSrc;
       fotoUnten.alt = obenAlt;
+      // WebP-Varianten im <picture> mittauschen, sonst zeigt der Browser weiter das alte Bild
+      const quelleOben = wrapperOben.querySelector("source");
+      const quelleUnten = wrapper.querySelector("source");
+      if (quelleOben && quelleUnten) {
+        const obenSet = quelleOben.srcset;
+        quelleOben.srcset = quelleUnten.srcset;
+        quelleUnten.srcset = obenSet;
+      }
     });
   });
 }
@@ -349,7 +366,7 @@ function renderPreisKarten() {
     </article>
 
     <article class="price-card preis-karte preis-karte-empfohlen reveal">
-      <span class="empfehlung-badge">💙 Beliebteste Wahl</span>
+      <span class="empfehlung-badge">💙 Günstiger zu zweit</span>
       <h3>${duo.name}</h3>
       <p class="preis-dauer">${dauerText(duo)} · zwei Kinder</p>
       <div class="price">${euroBetrag(duo.preisProKind)} <span>pro Kind</span></div>
@@ -384,7 +401,7 @@ function renderAktionen() {
     karten.push(`
       <article class="aktion-karte">
         <span class="aktion-icon" aria-hidden="true">💙</span>
-        <h4>Weiterempfehlen lohnt sich</h4>
+        <h3>Weiterempfehlen lohnt sich</h3>
         <p>
           Empfiehlst du mich weiter und die neue Familie bucht eine Zehnerkarte,
           bekommst du ${werbend} Rabatt auf deine nächste Buchung und die empfohlene
@@ -399,7 +416,7 @@ function renderAktionen() {
     karten.push(`
       <article class="aktion-karte">
         <span class="aktion-icon" aria-hidden="true">🎁</span>
-        <h4>Schwimmstunden verschenken</h4>
+        <h3>Schwimmstunden verschenken</h3>
         <p>
           Gutschein über einen frei wählbaren Betrag ab ${mindest}, anrechenbar auf
           jedes Angebot. Schön von Großeltern, zum Geburtstag oder zur Einschulung.
@@ -494,6 +511,29 @@ function setupMobileMenu() {
   });
 }
 
+const EMAIL_ADRESSE = "aquakidsrheinneckar@gmail.com";
+
+// Schickt eine Anfrage entweder per WhatsApp oder per E-Mail, je nachdem, welcher
+// Button gedrückt wurde (data-weg="mail" = E-Mail, sonst WhatsApp).
+function anfrageSenden(event, lines, status) {
+  const perMail = event.submitter && event.submitter.dataset.weg === "mail";
+  const text = lines.join("\n");
+  if (perMail) {
+    const betreff = encodeURIComponent("Anfrage über aquakids-rn.de");
+    if (status) {
+      status.textContent = "Dein E-Mail-Programm öffnet sich. Dort einfach die vorausgefüllte Nachricht abschicken.";
+      status.classList.add("visible");
+    }
+    window.location.href = `mailto:${EMAIL_ADRESSE}?subject=${betreff}&body=${encodeURIComponent(text)}`;
+    return;
+  }
+  if (status) {
+    status.textContent = "Du wirst zu WhatsApp weitergeleitet. Dort einfach die vorausgefüllte Nachricht abschicken.";
+    status.classList.add("visible");
+  }
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+}
+
 function setupBookingForm() {
   const form = document.querySelector(".booking-form");
   const status = document.querySelector(".form-status");
@@ -504,46 +544,37 @@ function setupBookingForm() {
 
     const data = new FormData(form);
     const name = (data.get("name") || "").toString().trim();
-    const kindname = (data.get("kindname") || "").toString().trim();
     const unterricht = (data.get("unterricht") || "").toString();
     const alter = (data.get("alter") || "").toString().trim();
     const ort = (data.get("ort") || "").toString();
     const termin = (data.get("termin") || "").toString().trim();
     const paket = (data.get("paket") || "").toString();
+    const aktiverTab = form.querySelector(".form-modus-tab.active");
+    const modus = aktiverTab ? aktiverTab.textContent.trim() : "";
     const nachricht = (data.get("nachricht") || "").toString().trim();
 
     const lines = [
-      "Hallo AquaKids Rhein-Neckar! Ich möchte gerne einen Termin anfragen.",
+      "Hallo Nadine! Ich möchte gerne einen Termin anfragen.",
       "",
       `Name: ${name}`,
     ];
 
-    if (kindname) {
-      lines.push(`Name des Kindes: ${kindname}`);
-    }
 
     lines.push(
       `Gewünschter Kurs: ${unterricht}`,
       `Alter: ${alter}`,
       `Wunschort: ${ort}`,
       `Wunschtermin: ${termin}`,
+      `Einzel oder Duo: ${modus}`,
       `Gewünschtes Paket: ${paket}`,
-      "AGB & Datenschutz akzeptiert: Ja"
+      "AGB gelesen und akzeptiert: Ja (aquakids-rn.de/agb.html)"
     );
 
     if (nachricht) {
       lines.push(`Nachricht: ${nachricht}`);
     }
 
-    const text = encodeURIComponent(lines.join("\n"));
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
-
-    if (status) {
-      status.textContent = "Du wirst zu WhatsApp weitergeleitet. Dort einfach die vorausgefüllte Nachricht abschicken.";
-      status.classList.add("visible");
-    }
-
-    window.open(url, "_blank", "noopener");
+    anfrageSenden(event, lines, status);
   });
 }
 
@@ -651,30 +682,21 @@ function setupFerienForm() {
     const ferien = wert("ferien") || "Ferien";
 
     const lines = [
-      `Hallo AquaKids Rhein-Neckar! Ich möchte für den Intensivkurs in den ${ferien}: ${art}.`,
+      `Hallo Nadine! Ich möchte für den Intensivkurs in den ${ferien}: ${art}.`,
       "",
       `Name: ${wert("name")}`,
-      `Name des Kindes: ${wert("kindname")}`,
       `Alter: ${wert("alter")}`,
       `Termine pro Woche: ${wert("termine")}`,
       `Uhrzeit: ${wert("zeit")}`,
       `Wunschtage: ${tage.join(", ")}`,
-      "AGB & Datenschutz akzeptiert: Ja",
+      "AGB gelesen und akzeptiert: Ja (aquakids-rn.de/agb.html)",
     ];
 
     if (wert("nachricht")) {
       lines.push(`Nachricht: ${wert("nachricht")}`);
     }
 
-    const text = encodeURIComponent(lines.join("\n"));
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
-
-    if (status) {
-      status.textContent = "Du wirst zu WhatsApp weitergeleitet. Dort einfach die vorausgefüllte Nachricht abschicken.";
-      status.classList.add("visible");
-    }
-
-    window.open(url, "_blank", "noopener");
+    anfrageSenden(event, lines, status);
   });
 }
 
@@ -698,15 +720,7 @@ function setupKooperationForm() {
 
     lines.push("", nachricht);
 
-    const text = encodeURIComponent(lines.join("\n"));
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
-
-    if (status) {
-      status.textContent = "Du wirst zu WhatsApp weitergeleitet. Dort einfach die vorausgefüllte Nachricht abschicken.";
-      status.classList.add("visible");
-    }
-
-    window.open(url, "_blank", "noopener");
+    anfrageSenden(event, lines, status);
   });
 }
 
@@ -744,15 +758,7 @@ function setupPoolAngebotForm() {
       lines.push(`Nachricht: ${nachricht}`);
     }
 
-    const text = encodeURIComponent(lines.join("\n"));
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
-
-    if (status) {
-      status.textContent = "Du wirst zu WhatsApp weitergeleitet. Dort einfach die vorausgefüllte Nachricht abschicken.";
-      status.classList.add("visible");
-    }
-
-    window.open(url, "_blank", "noopener");
+    anfrageSenden(event, lines, status);
   });
 }
 
