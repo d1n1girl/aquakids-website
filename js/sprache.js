@@ -16,7 +16,7 @@ const TEXTE_EN = {
   "Kursorte": "Locations",
   "Kontakt": "Contact",
   "Platz anfragen": "Request a place",
-  "Kennenlernstunde 40 €": "Trial lesson €40",
+  "Kennenlernstunde 45 €": "Trial lesson €45",
   "Hauptnavigation": "Main navigation",
   "Menü öffnen": "Open menu",
 

@@ -135,9 +135,9 @@
 :root {
   --color-primary: #17a3c9;
   --color-primary-dark: #0b6fa8;
-  --color-accent: #17a3c9; /* bewusst kein drittes Farbsystem: Blau + Weiß + Orange als einziger Akzent */
-  --color-coral: #ff9770;
-  --color-coral-dark: #c2410c; /* Buttons mit weißer Schrift: Kontrast 5,2 : 1 */
+  --color-accent: #17a3c9; /* bewusst kein drittes Farbsystem: Blau + Weiß + Grün als einziger Akzent */
+  --color-coral: #34c3a1; /* Akzent: Seegrün (vorher Orange) */
+  --color-coral-dark: #0f766e; /* Buttons mit weißer Schrift: Kontrast ca. 5,5 : 1 */
   --color-bg: #ffffff;
   --color-bg-alt: #eaf7fb;
   --color-white: #ffffff;
